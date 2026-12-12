@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Unplug.app next to this script: this Mac's architecture, ad-hoc signed.
+# Builds Unplug.app next to this script: universal (Apple Silicon + Intel), ad-hoc signed.
 #
 #   ./build.sh         build
 #   ./build.sh --run   build, quit any running copy, open the new one
@@ -18,8 +18,9 @@ case "${1:-}" in
 	*) echo "usage: $0 [--run]" >&2; exit 2 ;;
 esac
 
-swift build -c release --product Unplug
-bin="$(swift build -c release --show-bin-path)/Unplug"
+flags=(-c release --arch arm64 --arch x86_64)
+swift build "${flags[@]}" --product Unplug
+bin="$(swift build "${flags[@]}" --show-bin-path)/Unplug"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
@@ -30,6 +31,8 @@ codesign --force --sign - "$APP"
 echo "built $APP $version"
 
 if [ "$run" = 1 ]; then
-	pkill -x Unplug || true
+	if pkill -x Unplug; then
+		while pgrep -x Unplug >/dev/null; do sleep 0.2; done
+	fi
 	open "$APP"
 fi
