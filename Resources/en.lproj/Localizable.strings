@@ -1,0 +1,12 @@
+"app.name" = "Unplug";
+"menu.ejectAll" = "Eject All";
+"menu.noDisks" = "No external disks";
+"menu.unmountOnSleep" = "Eject Disks on Sleep";
+"menu.keepMounted" = "Keep Mounted on Sleep";
+"menu.openAtLogin" = "Open at Login";
+"menu.quit" = "Quit Unplug";
+"failure.heldBy %@" = "In use by %@";
+"failure.busyUnknown" = "In use by a system process (Spotlight or Time Machine?)";
+"failure.timedOut" = "The disk did not respond";
+"failure.other" = "Could not eject";
+"action.quitAndEject %@" = "Quit %@ and Eject";

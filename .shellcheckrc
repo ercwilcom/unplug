@@ -1,0 +1,6 @@
+# .shellcheckrc — clean-code skill template. Copy to the repo root.
+# Follow `source`/`.` into files ShellCheck can find.
+external-sources=true
+# SC1091: a file sourced from outside the repository (~/.secrets.env) can never
+# be followed; one line here instead of one directive per script.
+disable=SC1091
