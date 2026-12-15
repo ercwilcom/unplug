@@ -1,6 +1,6 @@
 # Unplug
 
-![Unplug icon](design/icon/blue.png)
+<img src="design/icon/blue.png" alt="Unplug icon" width="96">
 
 **Eject all your external disks with one click, and stop seeing "Disk Not Ejected Properly".**
 
@@ -11,7 +11,7 @@ Unplug tells you which app is still using it, instead of just saying the disk is
 It also works on its own: before your Mac goes to sleep, Unplug safely ejects your
 external disks, and brings them back when it wakes up.
 
-Free and open source.
+Free and open source. I made it myself with [Claude Code](https://claude.com/claude-code).
 
 ## Download
 
@@ -24,6 +24,19 @@ in your menu bar; there is no window and no Dock icon.
 
 Unplug checks for updates once a day and asks before installing one. You can also choose
 **Check for Updates…** in its menu.
+
+### Why download my build instead of building it yourself
+
+You can always build Unplug from this code. Downloading my build gets you:
+
+- **An app Apple has checked.** It is signed with my Apple developer ID and notarized,
+  so macOS opens it without warnings and would refuse it if anyone tampered with it.
+- **Updates.** Bug fixes, and fixes for new macOS versions when they change how disks work.
+  Every update is signed, and Unplug refuses to install one that isn't.
+- **One app for every Mac.** The same download runs on Apple Silicon and Intel.
+- **Nothing to set up.** No Xcode, no developer tools, no command line.
+
+Either way, it's the same code, it costs nothing, and it collects nothing about you.
 
 ## How to use it
 
