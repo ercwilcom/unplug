@@ -33,7 +33,7 @@ download link works for anyone.
 | key | class | homes | regeneration |
 |---|---|---|---|
 | Developer ID Application, team `W293A92DZ8` (matched by team id) | A | laptop login keychain; Claudette's build keychain (`build.sh` unlocks it) | Apple Developer › Certificates |
-| Notarization: the `najco` Apple ID + app-specific password | B | `~/.unplug-secrets.env`, falling back to `~/.peeza-secrets.env`, on Claudette | appleid.apple.com › App-Specific Passwords |
+| Notarization: the team's App Store Connect API key `8JXN437UR5` (`ASC_KEY_ID`, `ASC_ISSUER_ID`, the `.p8` in `~/.appstoreconnect/private_keys/`); fallback the `najco` Apple ID + app-specific password | B | Claudette and laptop; env lines in `~/.peeza-secrets.env` | App Store Connect › Users and Access › Keys |
 | `GH_TOKEN` (upload to `ercwilcom/public`) | B | `~/.peeza-secrets.env`, laptop and Claudette | github.com › Settings › Developer settings |
 
 ## Not yet

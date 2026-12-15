@@ -5,8 +5,9 @@
 #   ./release.sh --no-publish  everything but the upload: the rehearsal
 #
 # Runs on Claudette over plain ssh (lane 2): no Sparkle key yet, so no login keychain needed.
-# Needs APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID and, to publish, GH_TOKEN,
-# from ~/.unplug-secrets.env or ~/.peeza-secrets.env.
+# Notarizes with the team's App Store Connect API key (ASC_KEY_ID, ASC_ISSUER_ID and
+# ~/.appstoreconnect/private_keys/AuthKey_<id>.p8), or else APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD.
+# Also needs APPLE_TEAM_ID and, to publish, GH_TOKEN; from ~/.unplug-secrets.env or ~/.peeza-secrets.env.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$here"
@@ -39,9 +40,8 @@ load_secrets() {
 
 # Fails in seconds what would otherwise fail after the build and two notarizations.
 preflight() {
-	: "${APPLE_ID:?APPLE_ID missing}"
-	: "${APPLE_APP_SPECIFIC_PASSWORD:?APPLE_APP_SPECIFIC_PASSWORD missing}"
 	: "${APPLE_TEAM_ID:?APPLE_TEAM_ID missing}"
+	choose_notary_credentials
 	[ -z "$(git status --porcelain)" ] || die "uncommitted changes: a release is built from a commit"
 	grep -q "^## \[$version\]" CHANGELOG.md || die "CHANGELOG.md has no '## [$version]' section"
 	[ "$publish" = 1 ] || return 0
@@ -51,10 +51,21 @@ preflight() {
 	fi
 }
 
+notary_auth=()
+
+choose_notary_credentials() {
+	local key="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID:-none}.p8"
+	if [ -n "${ASC_ISSUER_ID:-}" ] && [ -f "$key" ]; then
+		notary_auth=(--key "$key" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID")
+	elif [ -n "${APPLE_ID:-}" ] && [ -n "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]; then
+		notary_auth=(--apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD")
+	else
+		die "no notarization credentials: an App Store Connect API key or APPLE_ID + APPLE_APP_SPECIFIC_PASSWORD"
+	fi
+}
+
 notarize() { # file
-	xcrun notarytool submit "$1" \
-		--apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" \
-		--wait --timeout 30m | sed 's/^/    /'
+	xcrun notarytool submit "$1" "${notary_auth[@]}" --wait --timeout 30m | sed 's/^/    /'
 }
 
 notarize_app() {
