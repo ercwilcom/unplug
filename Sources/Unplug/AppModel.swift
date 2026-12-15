@@ -15,6 +15,8 @@ final class AppModel: ObservableObject {
     private var sleeper: SleepCoordinator?
     private var power: PowerWatch?
     private var hotkey: Hotkey?
+    private let notifier = Notifier()
+    private var pendingSleepFailures: [EjectFailure] = []
 
     init() {
         guard let session else {
@@ -46,27 +48,43 @@ final class AppModel: ObservableObject {
 
     // MARK: Ejecting
 
+    /// One banner for every drive that ejected, one per drive that did not.
     func ejectAll() async {
-        await withTaskGroup(of: Void.self) { group in
+        let results = await withTaskGroup(of: (Drive, Bool).self) { group in
             for drive in drives {
-                group.addTask { await self.eject(drive) }
+                group.addTask { (drive, await self.performEject(drive)) }
             }
+            return await group.reduce(into: []) { $0.append($1) }
         }
+        notifier.ejected(results.filter(\.1).map(\.0))
     }
 
     func eject(_ drive: Drive) async {
+        if await performEject(drive) {
+            notifier.ejected([drive])
+        }
+    }
+
+    /// Ejects and records any failure; true when the drive is gone.
+    private func performEject(_ drive: Drive) async -> Bool {
         guard let session, !working.contains(drive.id) else {
-            return
+            return false
         }
         working.insert(drive.id)
         failures[drive.id] = nil
-        defer { working.remove(drive.id) }
+        defer {
+            working.remove(drive.id)
+            refresh()
+        }
         do {
             try await session.eject(drive)
+            return true
         } catch {
-            failures[drive.id] = explain(error, drive: drive)
+            let failure = explain(error, drive: drive)
+            failures[drive.id] = failure
+            notifier.refused(failure, atSleep: false)
+            return false
         }
-        refresh()
     }
 
     /// Asks the holding apps to quit (they may ask to save), then tries again.
@@ -129,6 +147,7 @@ final class AppModel: ObservableObject {
             return
         }
         let failed = await sleeper.prepareForSleep(keepMounted: prefs.keepMounted)
+        pendingSleepFailures = failed
         for failure in failed {
             failures[failure.drive.id] = failure
         }
@@ -138,6 +157,9 @@ final class AppModel: ObservableObject {
         guard let sleeper else {
             return
         }
+        // Posted on wake: a banner sent while the Mac falls asleep is never seen.
+        pendingSleepFailures.forEach { notifier.refused($0, atSleep: true) }
+        pendingSleepFailures = []
         let failed = await sleeper.restoreAfterWake()
         if !failed.isEmpty {
             NSLog("Unplug: could not remount %@", failed.joined(separator: ", "))
