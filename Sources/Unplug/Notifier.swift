@@ -11,8 +11,8 @@ final class Notifier: NSObject, UNUserNotificationCenterDelegate {
         center.requestAuthorization(options: [.alert]) { granted, error in
             if let error {
                 NSLog("Unplug: notifications unavailable: %@", error.localizedDescription)
-            } else if !granted {
-                NSLog("Unplug: notifications turned off by the user")
+            } else {
+                NSLog("Unplug: notifications %@", granted ? "allowed" : "turned off by the user")
             }
         }
     }
