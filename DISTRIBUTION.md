@@ -11,8 +11,8 @@ A free, open-source menu bar app. The portfolio-wide process, accounts and key r
 | updates | Sparkle 2.9.5: `appcast.xml` on `latest-unplug`, `Unplug-X.Y.Z.zip` on the versioned release. **Never delete `latest-unplug`.** | same script | same | daily check, asks before installing |
 | Homebrew | — | — | — | not shipped (no tap) |
 
-The code repo `ercwilcom/unplug` is private for now; the release lives on the public repo so the
-download link works for anyone.
+The code is public at `ercwilcom/unplug`; releases stay on `ercwilcom/public` because every installed
+copy's feed URL points there.
 
 ## Cutting a release
 
@@ -43,4 +43,4 @@ download link works for anyone.
 
 ## Not yet
 
-- A Homebrew cask, once the repo is public.
+- A Homebrew cask.
