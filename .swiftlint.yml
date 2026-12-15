@@ -1,0 +1,91 @@
+# .swiftlint.yml — clean-code skill template. Copy to the package / app root.
+# Run as `swiftlint lint --strict`: every warning is an error, so there is no
+# tier to park debt in. SwiftFormat owns layout.
+#
+# Every opt-in rule is on (`all` follows the pinned SwiftLint version, so a bump
+# adds new rules deliberately). The rules switched off below are either pairs
+# that contradict each other or layout, each with its reason — the profile
+# peeza was analysed with (elaverdiere/peeza-sonar-kit, config/swiftlint*.yml).
+opt_in_rules:
+  - all
+
+disabled_rules:
+  # pairs that contradict each other: the second of each pair is kept
+  - explicit_type_interface        # vs redundant_type_annotation
+  - explicit_self                  # vs redundant_self
+  - extension_access_modifier      # vs no_extension_access_modifier
+  # contradict SwiftFormat (the formatter owns layout)
+  - contrasted_opening_brace
+  - explicit_acl
+  - explicit_top_level_acl
+  - explicit_enum_raw_value
+  - vertical_whitespace_between_cases
+  # contradict the language or the toolchain
+  - prefixed_toplevel_constant     # Swift API guidelines; SwiftPM's `let package`
+  - prefer_nimble                  # XCTest / Swift Testing, no Nimble
+  - required_deinit                # an empty deinit is dead code
+  # layout and writing preferences: a formatter's job or one accepted form of two
+  - line_length
+  - indentation_width
+  - multiline_arguments
+  - multiline_arguments_brackets
+  - multiline_call_arguments
+  - multiline_parameters
+  - multiline_parameters_brackets
+  - multiline_literal_brackets
+  - multiline_function_chains
+  - conditional_returns_on_newline
+  - switch_case_on_newline
+  - statement_position
+  - let_var_whitespace
+  - trailing_comma
+  - attributes
+  - number_separator
+  - type_contents_order
+  - file_types_order
+  - sorted_enum_cases
+  - one_declaration_per_file
+  - file_name
+  - identifier_name
+  - prefer_self_in_static_references
+  - anonymous_argument_in_multiline_closure
+  - prefer_condition_list
+  - pattern_matching_keywords
+  - implicit_optional_initialization
+  - legacy_objc_type
+  - discouraged_default_parameter
+  - discouraged_optional_boolean
+  - discouraged_optional_collection
+
+excluded:
+  - .build
+  - .swiftpm
+  - DerivedData
+  - Pods
+  - Carthage
+
+# The limits of SKILL.md §1 (with --strict the warning value is the limit).
+function_parameter_count:
+  warning: 5
+  error: 6
+cyclomatic_complexity:
+  warning: 10
+  error: 15
+nesting:
+  type_level: 2
+  function_level: 3
+function_body_length:
+  warning: 40
+  error: 60
+closure_body_length:
+  warning: 40                      # a SwiftUI body is a closure; logic closures stay far shorter
+  error: 60
+type_body_length:
+  warning: 250
+  error: 350
+file_length:
+  warning: 600
+  error: 800
+large_tuple:
+  warning: 2
+  error: 3
