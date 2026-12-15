@@ -3,6 +3,7 @@ import UnplugKit
 
 struct MenuContent: View {
     @ObservedObject var model: AppModel
+    @ObservedObject var updater: Updater
 
     var body: some View {
         Button("menu.ejectAll") {
@@ -25,6 +26,9 @@ struct MenuContent: View {
         SleepSettings(model: model)
 
         Toggle("menu.openAtLogin", isOn: Binding(get: { model.opensAtLogin }, set: model.setOpensAtLogin))
+
+        Button("menu.checkForUpdates") { updater.checkNow() }
+            .disabled(!updater.canCheck)
 
         Divider()
 

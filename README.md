@@ -15,14 +15,15 @@ Free and open source.
 
 ## Download
 
-**[Download Unplug 0.1.0](https://github.com/ercwilcom/public/releases/download/unplug-v0.1.0/Unplug-0.1.0.dmg)**
+**[Download Unplug](https://github.com/ercwilcom/public/releases/download/latest-unplug/Unplug.dmg)**
 for macOS 14 Sonoma or later, on Apple Silicon or Intel Macs.
 
 Open the downloaded file and drag Unplug into Applications. The app is signed and
 checked by Apple, so it opens without warnings. When it starts, an eject icon appears
 in your menu bar; there is no window and no Dock icon.
 
-Unplug doesn't update itself yet. To get a new version, download it again from this page.
+Unplug checks for updates once a day and asks before installing one. You can also choose
+**Check for Updates…** in its menu.
 
 ## How to use it
 
@@ -47,11 +48,13 @@ Unplug doesn't update itself yet. To get a new version, download it again from t
 
 ## Privacy
 
-Unplug works entirely on your Mac. It sends nothing anywhere and collects nothing.
+Unplug works entirely on your Mac and collects nothing. The only thing it fetches is the
+once-a-day update check, which reads a small file from GitHub.
 
 ## For developers
 
-Unplug is written in Swift with no dependencies.
+Unplug is written in Swift. Its one dependency is [Sparkle](https://sparkle-project.org) for updates,
+which `build.sh` downloads and checks on first build.
 
 ```bash
 ./build.sh --run          # build Unplug.app here and open it

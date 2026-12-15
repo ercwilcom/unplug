@@ -13,6 +13,10 @@
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
 	<key>LSMinimumSystemVersion</key><string>14.0</string>
 	<key>LSUIElement</key><true/>
+	<key>SUFeedURL</key><string>FEED_URL</string>
+	<key>SUPublicEDKey</key><string>ED_PUBLIC_KEY</string>
+	<key>SUEnableAutomaticChecks</key><true/>
+	<key>SUScheduledCheckInterval</key><integer>86400</integer>
 	<key>NSHumanReadableCopyright</key><string>MIT licence</string>
 </dict>
 </plist>

@@ -4,6 +4,7 @@
 "menu.unmountOnSleep" = "Eject Disks on Sleep";
 "menu.keepMounted" = "Keep Mounted on Sleep";
 "menu.openAtLogin" = "Open at Login";
+"menu.checkForUpdates" = "Check for Updates…";
 "menu.quit" = "Quit Unplug";
 "failure.heldBy %@" = "In use by %@";
 "failure.busyUnknown" = "In use by a system process (Spotlight or Time Machine?)";

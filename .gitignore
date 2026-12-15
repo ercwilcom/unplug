@@ -3,3 +3,4 @@
 Unplug.app/
 .DS_Store
 dist/
+vendor/
