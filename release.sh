@@ -13,7 +13,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 cd "$here"
 
-# The code is private; a release asset inherits its repository's visibility, so it goes public here.
+# Releases live beside the other apps' feeds; the feed URL baked into every installed copy pins this repo.
 REPO="ercwilcom/public"
 APP="$here/Unplug.app"
 DIST="$here/dist"
