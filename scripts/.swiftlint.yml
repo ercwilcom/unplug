@@ -1,0 +1,4 @@
+# The icon drawing is geometry and colour on a 1024-point grid: every number is a coordinate,
+# and naming each one would only rename the drawing.
+disabled_rules:
+  - no_magic_numbers
