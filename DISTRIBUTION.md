@@ -30,7 +30,7 @@ download link works for anyone.
 | version | app | dmg |
 |---|---|---|
 | 0.1.0 without Sparkle (rehearsal) | 1.2 MB | 944 KB |
-| 0.1.0 | 4.3 MB (Sparkle 3 MB, binary 856 KB, icon 350 KB) | measured at release |
+| 0.1.0 | 4.3 MB (Sparkle 3 MB, binary 856 KB, icon 350 KB) | 1.99 MB; update zip 1.68 MB |
 
 ## Keys and credentials — never values
 
