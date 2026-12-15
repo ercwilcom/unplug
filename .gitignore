@@ -2,3 +2,4 @@
 .swiftpm/
 Unplug.app/
 .DS_Store
+dist/

@@ -4,3 +4,6 @@ external-sources=true
 # SC1091: a file sourced from outside the repository (~/.secrets.env) can never
 # be followed; one line here instead of one directive per script.
 disable=SC1091
+# SC1090: release.sh sources the secrets file it finds first (~/.unplug-secrets.env or
+# ~/.peeza-secrets.env) — outside the repo, chosen at run time, never followable.
+disable=SC1090

@@ -1,26 +1,64 @@
 # Unplug
 
-A macOS menu bar app that ejects your external disks: all at once, one at a
-time, or on its own before the Mac sleeps (and mounts them again on wake).
-When a disk will not let go, it says which app is holding it.
+![Unplug icon](design/icon/blue.png)
 
-Free and open source (MIT). macOS 14 or later.
+**Eject all your external disks with one click, and stop seeing "Disk Not Ejected Properly".**
 
-## Use
+Unplug sits in your Mac's menu bar. Before you pull out a cable or put your laptop in
+your bag, click the eject icon and choose **Eject All**. When a disk refuses to eject,
+Unplug tells you which app is still using it, instead of just saying the disk is "in use".
 
-- **Eject All** — menu, or ⌃⌥⌘E from anywhere.
-- Click a disk to eject it. If it is busy, the menu names the app and offers
-  **Quit … and Eject**.
-- **Eject Disks on Sleep** — on by default. Disk images are left alone.
-  **Keep Mounted on Sleep** lists drives to skip.
+It also works on its own: before your Mac goes to sleep, Unplug safely ejects your
+external disks, and brings them back when it wakes up.
 
-Unplug never asks for an administrator password, so processes owned by root
-(Spotlight, Time Machine) are reported as "a system process" rather than named.
+Free and open source.
 
-## Build
+## Download
+
+**[Download Unplug 0.1.0](https://github.com/ercwilcom/public/releases/download/unplug-v0.1.0/Unplug-0.1.0.dmg)**
+for macOS 14 Sonoma or later, on Apple Silicon or Intel Macs.
+
+Open the downloaded file and drag Unplug into Applications. The app is signed and
+checked by Apple, so it opens without warnings. When it starts, an eject icon appears
+in your menu bar; there is no window and no Dock icon.
+
+Unplug doesn't update itself yet. To get a new version, download it again from this page.
+
+## How to use it
+
+- **Eject everything:** click the eject icon in the menu bar and choose **Eject All**,
+  or press **⌃⌥⌘E** (Control-Option-Command-E) from anywhere.
+- **Eject one disk:** click its name in the menu.
+- **When a disk won't eject:** the menu shows which app is holding it, for example
+  "In use by Preview", and offers **Quit Preview and Eject**. If the app has unsaved
+  work, it will ask you first.
+- **When your Mac sleeps:** **Eject Disks on Sleep** is on to start with. Turn it off in
+  the menu, or use **Keep Mounted on Sleep** to leave particular disks alone. Disk
+  images (.dmg files you've opened) are never touched.
+- **Notifications:** Unplug tells you when a disk is safe to unplug, or why it couldn't
+  be ejected. If you don't see them, allow Unplug in System Settings › Notifications.
+- **Start automatically:** choose **Open at Login** in the menu.
+
+## What it doesn't do
+
+- It never asks for your password. That means it can't name system processes such as
+  Spotlight or Time Machine; it says "a system process" instead.
+- It doesn't eject network drives.
+
+## Privacy
+
+Unplug works entirely on your Mac. It sends nothing anywhere and collects nothing.
+
+## For developers
+
+Unplug is written in Swift with no dependencies.
 
 ```bash
-./build.sh --run      # builds Unplug.app here and opens it
-.land/gate.sh         # lint + tests (tests attach and remove small disk images)
-swift run unplugctl list
+./build.sh --run          # build Unplug.app here and open it
+.land/gate.sh             # lint and tests (the tests create and remove small disk images)
+swift run unplugctl list  # the same disk engine, from the terminal
 ```
+
+`./release.sh` builds the signed, notarized download; see [DISTRIBUTION.md](DISTRIBUTION.md).
+
+MIT licence.

@@ -3,5 +3,5 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 swiftlint lint --strict --quiet
-shellcheck build.sh .land/gate.sh scripts/icon.sh
+shellcheck build.sh release.sh .land/gate.sh scripts/icon.sh
 swift test
