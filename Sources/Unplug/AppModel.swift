@@ -8,6 +8,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var drives: [Drive] = []
     @Published private(set) var failures: [Drive.ID: EjectFailure] = [:]
     @Published private(set) var working: Set<Drive.ID> = []
+    @Published private(set) var health: [Drive.ID: DriveHealth] = [:]
     @Published private(set) var prefs = Prefs.load()
     @Published private(set) var opensAtLogin = SMAppService.mainApp.status == .enabled
 
@@ -17,6 +18,8 @@ final class AppModel: ObservableObject {
     private var hotkey: Hotkey?
     private let notifier = Notifier()
     private var pendingSleepFailures: [EjectFailure] = []
+    private var isProbing = false
+    private var healthTriggers: [Any] = []
 
     init() {
         guard let session else {
@@ -30,11 +33,12 @@ final class AppModel: ObservableObject {
         hotkey = Hotkey { [weak self] in
             Task { @MainActor in await self?.ejectAll() }
         }
+        watchHealth()
         refresh()
     }
 
     var iconName: String {
-        if !failures.isEmpty {
+        if !failures.isEmpty || health.values.contains(where: \.needsAttention) {
             return "exclamationmark.triangle"
         }
         return prefs.unmountOnSleep ? "eject.fill" : "eject"
@@ -44,6 +48,36 @@ final class AppModel: ObservableObject {
         drives = session?.drives() ?? []
         let present = Set(drives.map(\.id))
         failures = failures.filter { present.contains($0.key) }
+        refreshHealth()
+    }
+
+    // MARK: Health
+
+    private static let healthPollInterval: TimeInterval = 1_800
+
+    /// Fresh numbers when the menu opens; the slow poll keeps the menu bar icon honest in between.
+    private func watchHealth() {
+        let opened = NotificationCenter.default.addObserver(
+            forName: NSMenu.didBeginTrackingNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.refreshHealth() }
+        }
+        let poll = Timer.scheduledTimer(withTimeInterval: Self.healthPollInterval, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.refreshHealth() }
+        }
+        healthTriggers = [opened, poll]
+    }
+
+    func refreshHealth() {
+        guard !isProbing else {
+            return
+        }
+        isProbing = true
+        let current = drives
+        Task {
+            health = await Task.detached { HealthProbe.health(of: current) }.value
+            isProbing = false
+        }
     }
 
     // MARK: Ejecting

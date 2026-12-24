@@ -1,6 +1,15 @@
 "app.name" = "Unplug";
 "menu.ejectAll" = "Eject All";
 "menu.noDisks" = "No external disks";
+"menu.diskActivity" = "Disk Activity";
+"health.healthy" = "Healthy";
+"health.arrayOnline" = "Array online";
+"health.unknown" = "Health unknown";
+"health.failing" = "Disk is failing: back up now";
+"health.rebuilding %@" = "%@ rebuilding";
+"health.degraded %@" = "%@ degraded";
+"health.members %lld %lld" = "%lld of %lld disks";
+"health.space %@ %@" = "%@ free of %@";
 "menu.unmountOnSleep" = "Eject Disks on Sleep";
 "menu.keepMounted" = "Keep Mounted on Sleep";
 "menu.openAtLogin" = "Open at Login";

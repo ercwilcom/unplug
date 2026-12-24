@@ -23,6 +23,10 @@ struct MenuContent: View {
 
         Divider()
 
+        Button("menu.diskActivity", action: DiskActivity.open)
+
+        Divider()
+
         SleepSettings(model: model)
 
         Toggle("menu.openAtLogin", isOn: Binding(get: { model.opensAtLogin }, set: model.setOpensAtLogin))
@@ -41,13 +45,24 @@ private struct DriveRow: View {
     @ObservedObject var model: AppModel
     let drive: Drive
 
+    private var iconName: String {
+        if model.health[drive.id]?.needsAttention == true {
+            return "exclamationmark.triangle"
+        }
+        return drive.isDiskImage ? "opticaldiscdrive" : "externaldrive"
+    }
+
     var body: some View {
         Button {
             Task { await model.eject(drive) }
         } label: {
-            Label(drive.name, systemImage: drive.isDiskImage ? "opticaldiscdrive" : "externaldrive")
+            Label(drive.name, systemImage: iconName)
         }
         .disabled(model.working.contains(drive.id))
+
+        if let health = model.health[drive.id] {
+            ForEach(HealthText.lines(health), id: \.self) { Text($0) }
+        }
 
         if let failure = model.failures[drive.id] {
             FailureLines(model: model, failure: failure)
