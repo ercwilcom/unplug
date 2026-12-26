@@ -5,6 +5,8 @@ struct MenuContent: View {
     @ObservedObject var model: AppModel
     @ObservedObject var updater: Updater
 
+    private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+
     var body: some View {
         Button("menu.ejectAll") {
             Task { await model.ejectAll() }
@@ -33,6 +35,10 @@ struct MenuContent: View {
 
         Button("menu.checkForUpdates") { updater.checkNow() }
             .disabled(!updater.canCheck)
+
+        if let version = Self.version {
+            Text("menu.version \(version)")
+        }
 
         Divider()
 
